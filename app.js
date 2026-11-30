@@ -6,6 +6,7 @@ const indexRouter = require('./app_server/routes/index');
 const apiRoutes = require('./app_api/routes/index');
 const loginRouter = require('./app_server/routes/login/login');
 const registerRouter = require('./app_server/routes/register/register');
+const cors = require('cors');
 const app = express();
 
 app.set('views', path.join(__dirname, 'app_server', 'views'));
@@ -20,6 +21,7 @@ app.use('/javascripts', express.static(path.join(__dirname, 'node_modules/bootst
 app.use('/images', express.static(path.join(__dirname, 'images')));
 
 app.use('/', indexRouter);
+app.use('/api', cors({ origin: 'http://localhost:4200' }));
 app.use('/api', apiRoutes);
 app.use('/', loginRouter);
 app.use('/', registerRouter);
