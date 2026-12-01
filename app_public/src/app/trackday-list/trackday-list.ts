@@ -1,9 +1,10 @@
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
+import { DatePipe, CurrencyPipe } from '@angular/common';
 import { Trackday } from '../trackday';
 import { TrackdayData } from '../trackday-data';
 
 @Component({
-  imports: [],
+  imports: [DatePipe, CurrencyPipe],
   selector: 'app-trackday-list',
   styleUrl: './trackday-list.css',
   templateUrl: './trackday-list.html',

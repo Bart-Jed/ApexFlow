@@ -1,10 +1,23 @@
-@for (trackday of trackdays; track trackday._id) {
-  <div class="card">
-    <div class="card-body">
-      <h4 class="card-title">{{ trackday.trackName }}</h4>
-      <p class="card-text">{{ trackday.date }}</p>
-      <p class="card-text">Organiser: {{ trackday.organiser }}</p>
-      <p class="card-text">€{{ trackday.price }} · {{ trackday.spaces }} spaces left</p>
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+  @for (trackday of trackdays; track trackday._id) {
+    <div class="col">
+      <div class="card track-card h-100">
+        <div class="card-body">
+          <h4 class="card-title">{{ trackday.trackName }}</h4>
+          @if (trackday.address) {
+            <p class="address">{{ trackday.address }}</p>
+          }
+          @if (trackday.organiser) {
+            <p class="text-muted mb-0">{{ trackday.organiser }}</p>
+          }
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <span class="distance">
+            <i class="fas fa-calendar"></i> {{ trackday.date | date:'EEE d MMM y' }}
+          </span>
+          <span>{{ trackday.price | currency:'EUR' }} · {{ trackday.spaces }} spaces</span>
+        </div>
+      </div>
     </div>
-  </div>
-}
+  }
+</div>
