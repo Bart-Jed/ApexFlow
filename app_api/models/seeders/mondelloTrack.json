@@ -1,8 +1,9 @@
 {
     "trackName": "Mondello Park",
+    "organiser": "Mondello Track Days",
     "date": "2026-12-16",
-    "price": 150,
-    "spaces": 20,
-    "address": "Mondello Park, Co. Kildare, Ireland",
-    "coords": [-6.2603, 53.3498]
+    "price": 195,
+    "spaces": 24,
+    "address": "Donore, Naas, Co. Kildare, Ireland",
+    "coords": [-6.746, 53.256]
 }
