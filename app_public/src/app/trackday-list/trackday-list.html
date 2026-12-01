@@ -1,8 +1,10 @@
-<div class="card">
-  <div class="card-body">
-    <h4 class="card-title">{{ trackday.trackName }}</h4>
-    <p class="card-text">{{ trackday.date }}</p>
-    <p class="card-text">Organiser: {{ trackday.organiser }}</p>
-    <p class="card-text">€{{ trackday.price }} · {{ trackday.spaces }} spaces left</p>
+@for (trackday of trackdays; track trackday._id) {
+  <div class="card">
+    <div class="card-body">
+      <h4 class="card-title">{{ trackday.trackName }}</h4>
+      <p class="card-text">{{ trackday.date }}</p>
+      <p class="card-text">Organiser: {{ trackday.organiser }}</p>
+      <p class="card-text">€{{ trackday.price }} · {{ trackday.spaces }} spaces left</p>
+    </div>
   </div>
-</div>
+}
