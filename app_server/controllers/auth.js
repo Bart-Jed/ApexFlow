@@ -5,14 +5,15 @@ const User = mongoose.model('User');
 
 const loginPage = function(req,res) {
   res.render('login', {
-    title: 'Login'
+    title: 'Login',
+    error: req.query.error ? 'Invalid email or password' : null
   });
 };
 
-const doLogin = function(req,res) {
-  console.log(req.body);
-  res.redirect('/');
-};
+const doLogin = passport.authenticate('local', {
+  successRedirect: '/',
+  failureRedirect: '/login?error=1'
+});
 
 const registerPage = function(req,res) {
   res.render('register', {
@@ -60,9 +61,20 @@ const doRegister = async function(req, res, next) {
 
 };
 
+const doLogout = function(req, res, next) {
+  req.logout((err) => {
+    if(err) return next(err);
+    req.session.destroy(() => {
+      res.clearCookie('connect.sid');
+      res.redirect('/login')
+    });
+  });
+};
+
 module.exports = {
   loginPage,
   doLogin,
   registerPage,
-  doRegister
+  doRegister,
+  doLogout
 };
