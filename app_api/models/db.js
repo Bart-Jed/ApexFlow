@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
+require('./users');
 const dbURI = process.env.MONGODB_URI;
+
 try {
   mongoose.connect (
     dbURI, {}).then(

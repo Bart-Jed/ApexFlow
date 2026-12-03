@@ -2,12 +2,17 @@ const express = require('express');
 const path = require('path');
 require('dotenv').config();
 require('./app_api/models/db');
+const mongoose = require('mongoose');
+const User = mongoose.model('User');
 const indexRouter = require('./app_server/routes/index');
 const apiRoutes = require('./app_api/routes/index');
 const loginRouter = require('./app_server/routes/login/login');
 const registerRouter = require('./app_server/routes/register/register');
 const cors = require('cors');
 const app = express();
+const passport = require('passport');
+const session = require('express-session');
+const { MongoStore } = require('connect-mongo');
 
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'pug');
@@ -19,6 +24,31 @@ app.use('/stylesheets', express.static(path.join(__dirname, 'stylesheets')));
 app.use('/stylesheets', express.static(path.join(__dirname, 'node_modules/bootstrap/dist/css')));
 app.use('/javascripts', express.static(path.join(__dirname, 'node_modules/bootstrap/dist/js')));
 app.use('/images', express.static(path.join(__dirname, 'images')));
+
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGODB_URI
+  }),
+  cookie: {
+    httpOnly: true,
+    maxAge: 1000 * 60 * 60 * 24
+  }
+}));
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+passport.use(User.createStrategy());
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
+
+app.use((req, res, next) => {
+  res.locals.user = req.user;
+  next();
+});
 
 app.use('/', indexRouter);
 app.use('/api', cors({ origin: 'http://localhost:4200' }));
