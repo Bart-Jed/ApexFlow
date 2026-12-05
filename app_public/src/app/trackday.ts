@@ -7,6 +7,7 @@ export interface Trackday {
   spaces: number;
   address?: string;
   coords?: number[];
+  image?: string;
 }
 
 export interface ApiResponse<T> {
