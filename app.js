@@ -19,6 +19,7 @@ const http = require('http');
 
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'pug');
+app.set('trust proxy', 1);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -38,6 +39,7 @@ app.use(session({
   }),
   cookie: {
     httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
     maxAge: 1000 * 60 * 60 * 24
   }
 }));
@@ -91,7 +93,7 @@ const httpsPort = process.env.HTTPS_PORT || 8443;
 const keyPath = path.join(__dirname, 'sslcert', 'key.pem');
 const certPath = path.join(__dirname, 'sslcert', 'cert.pem');
 
-https.createServer(app).listen(port, () =>
+http.createServer(app).listen(port, () =>
   console.log(`ApexFlow (HTTP) server running on http://localhost:${port}`));
 
 if(fs.existsSync(keyPath) && fs.existsSync(certPath)) {
