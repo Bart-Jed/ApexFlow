@@ -20,6 +20,7 @@ app.set('view engine', 'pug');
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+app.use('/angular', express.static(path.join(__dirname, 'app_public/dist/app_public/browser')));
 app.use('/stylesheets', express.static(path.join(__dirname, 'stylesheets')));
 app.use('/stylesheets', express.static(path.join(__dirname, 'node_modules/bootstrap/dist/css')));
 app.use('/javascripts', express.static(path.join(__dirname, 'node_modules/bootstrap/dist/js')));

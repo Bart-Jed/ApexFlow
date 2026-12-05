@@ -6,7 +6,7 @@ import { Trackday, ApiResponse } from './trackday';
 @Service()
 export class TrackdayData {
   private http = inject(HttpClient);
-  private apiBaseUrl = 'http://localhost:3000/api';
+  private apiBaseUrl = '/api';
 
   public async getTrackdays(): Promise<Trackday[]> {
     const url = `${this.apiBaseUrl}/trackdays`;

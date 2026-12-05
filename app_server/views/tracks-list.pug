@@ -18,29 +18,13 @@ block content
                 span= item.date
                 span= item.price 
                 
-              //- TODO: the name, as a heading
-              //- TODO: date on the left, price on the right
       button.strip-arrow.strip-next(type='button', data-target='savedStrip', data-scroll='1', aria-label='Next')
         i.fas.fa-chevron-right
   .row.banner
     .col-12
       h1 Upcoming Sessions
-  .row.row-cols-1.row-cols-md-2.row-cols-xl-3.g-4
-    each track in tracks
-      .col
-        .card.track-card.h-100
-          img.card-img-top(src=track.image, alt=track.name)
-          .card-body
-            h4.card-title
-              a(href="/track")= track.name
-            p.address= track.address
-            .facilities
-              each facility in track.facilities
-                span.badge.bg-warning.text-dark= facility
-          .card-footer.d-flex.justify-content-between.align-items-center
-            span.distance
-              i.fas.fa-location-dot
-              |  #{track.distance}
+  app-trackday-list
+  script(type='module', src='/angular/main.js')
   script.
     document.querySelectorAll('[data-scroll]').forEach(function (btn) {
       btn.addEventListener('click', function () {
