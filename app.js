@@ -13,6 +13,9 @@ const app = express();
 const passport = require('passport');
 const session = require('express-session');
 const { MongoStore } = require('connect-mongo');
+const fs = require('fs');
+const https = require('https');
+const http = require('http');
 
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'pug');
@@ -84,4 +87,19 @@ app.use((err, req, res, next) => {
 });
 
 const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`ApexFlow running on http://localhost:${port}`));
+const httpsPort = process.env.HTTPS_PORT || 8443;
+const keyPath = path.join(__dirname, 'sslcert', 'key.pem');
+const certPath = path.join(__dirname, 'sslcert', 'cert.pem');
+
+https.createServer(app).listen(port, () =>
+  console.log(`ApexFlow (HTTP) server running on http://localhost:${port}`));
+
+if(fs.existsSync(keyPath) && fs.existsSync(certPath)) {
+  const credentials = {
+    key: fs.readFileSync(keyPath, 'utf8'),
+    cert: fs.readFileSync(certPath, 'utf8')
+  };
+
+  https.createServer(credentials, app).listen(httpsPort, () =>
+    console.log(`ApexFlow (HTTPS) server running on https://localhost:${httpsPort}`));
+}

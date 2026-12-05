@@ -1,7 +1,7 @@
 extends layout
 
 block content
-  if saved && saved.length
+  if user && saved && saved.length
     h2 Saved runs
     .strip-wrap
       button.strip-arrow.strip-prev(type='button', data-target='savedStrip', data-scroll='-1', aria-label='Previous')
