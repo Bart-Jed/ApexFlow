@@ -35,7 +35,7 @@ const trackdaysCreate = function(req, res) {
       if (err.name === 'ValidationError') {
         return res
           .status(400)
-          .json({ "status": 400, "message": "Validation error occurred while creating trackday, " + err.message });
+          .json({ "status": 400, "message": "Validation error occurred while creating trackday, " }); //+ err.message } });
       }
       res
         .status(500)
@@ -62,7 +62,7 @@ const trackdaysReadOne = function(req, res) {
       if(err.name === 'CastError' && err.path === '_id') {
         return res
           .status(400)
-          .json({ "status": 400, "message": "Invalid trackday ID, " + err.message });
+          .json({ "status": 400, "message": "Invalid trackday ID, "}); // }); //+ err.message } });
       }
       res
         .status(500)
@@ -94,17 +94,17 @@ const trackdaysUpdateOne = function(req, res) {
       if (err.name === 'ValidationError') {
         return res
           .status(400)
-          .json({ "status": 400, "message": "Validation error occurred while updating trackday, " + err.message });
+          .json({ "status": 400, "message": "Validation error occurred while updating trackday, " }); //+ err.message } });
       }
       if(err.name === 'CastError' && err.path === '_id') {
         return res
           .status(400)
-          .json({ "status": 400, "message": "Invalid trackday ID, " + err.message });
+          .json({ "status": 400, "message": "Invalid trackday ID, " }); //+ err.message } });
       }
       if(err.name === 'CastError' && err.path === 'price') {
         return res
           .status(400)
-          .json({ "status": 400, "message": "Invalid trackday price, " + err.message });
+          .json({ "status": 400, "message": "Invalid trackday price, " }); //+ err.message } });
       }
       res
         .status(500)
@@ -132,7 +132,7 @@ const trackdaysDeleteOne = function(req, res) {
       if(err.name === 'CastError' && err.path === '_id') {
         return res
           .status(400)
-          .json({ "status": 400, "message": "Invalid trackday ID, " + err.message });
+          .json({ "status": 400, "message": "Invalid trackday ID, " }); //+ err.message } });
       }
       res
         .status(500)
