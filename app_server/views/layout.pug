@@ -1,11 +1,11 @@
 doctype html
 html(lang='en', data-bs-theme='dark')
   head
-    link(rel='preconnect', href='https://fonts.googleapis.com')
-    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap')
     meta(charset='utf-8')
     meta(name='viewport', content='width=device-width, initial-scale=1.0')
     title= title
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap')
     link(rel='stylesheet', href='/stylesheets/bootstrap.min.css')
     link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css')
     link(rel='stylesheet', href='/stylesheets/style.css')
@@ -13,26 +13,23 @@ html(lang='en', data-bs-theme='dark')
     nav.navbar.navbar-expand-md.navbar-dark.bg-dark.fixed-top
       .container
         a.navbar-brand(href='/') ApexFlow
-        button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#navbarMain')
+        button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#navbarMain', aria-controls='navbarMain', aria-expanded='false', aria-label='Toggle navigation')
           span.navbar-toggler-icon
-        #navbarMain.navbar-collapse.collapse
-          ul.navbar-nav.me-auto
-            li.nav-item
-              a.nav-link(href='/about') About
-            li.nav-item
-                if user
-                    span.navbar-text.me-3 Hi, #{user.name}
-                    form(method='POST', action='/logout')
-                        button.btn.btn-outline-light.btn-sm(type='submit') Log out
-                else
-                    li.nav-item
-                        a.nav-link(href='/login') Login
-                    li.nav-item
-                        a.nav-link(href='/register') Register
-    .container
+        #navbarMain.collapse.navbar-collapse
+          ul.navbar-nav.ms-auto.align-items-md-center.gap-2
+            if user
+              li.nav-item
+                span.navbar-text Hi, #{user.name}
+              li.nav-item
+                form.d-inline(method='POST', action='/logout')
+                  button.btn.btn-outline-light.btn-sm(type='submit') Log out
+            else
+              li.nav-item
+                a.nav-link(href='/login') Login
+              li.nav-item
+                a.btn.btn-primary.btn-sm(href='/register') Register
+    main.container.flex-grow-1
       block content
-      footer.container
-        .row
-          .col-12
-            small &copy; Bartlomiej Jedrzejowski 2026
+    footer.container.py-3.mt-4
+      small.text-muted &copy; Bartlomiej Jedrzejowski 2026
     script(src='/javascripts/bootstrap.bundle.min.js')

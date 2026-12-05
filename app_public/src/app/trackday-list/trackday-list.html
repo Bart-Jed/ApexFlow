@@ -3,7 +3,9 @@
     <div class="col">
       <div class="card track-card h-100">
         <div class="card-body">
-          <h4 class="card-title">{{ trackday.trackName }}</h4>
+          <h4 class="card-title">
+            <a href="/trackday/{{ trackday._id }}">{{ trackday.trackName }}</a>
+          </h4>
           @if (trackday.address) {
             <p class="address">{{ trackday.address }}</p>
           }

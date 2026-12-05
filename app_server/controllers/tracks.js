@@ -1,31 +1,3 @@
-/* Create `tracks` array */
-const tracks = [
-      {
-        name: 'Mondello Park',
-        address: 'Naas, Co.Kildare',
-        rating: 4,
-        distance: '250km',
-        image: '/images/mondello.jpg',
-        facilities: ['Pit garages', 'Cafe', 'Track days']
-      },
-      {
-        name: 'Tipperary Raceway',
-        address: 'Rosegreen, Co.Tipperary',
-        rating: 3,
-        distance: '150km',
-        image: '/images/tippRaceway.jpg',
-        facilities: ['Pit garages']
-      },
-      {
-        name: 'Coming Soon',
-        address: '...',
-        rating: 0,
-        distance: '0km',
-        image: '/images/error.jpg',
-        facilities: ['N/A']
-      }
-];
-
 /* GET 'saved' array */
 const saved = [
   { name: 'Mondello Park', date: 'N/A', price: '€250', image: '/images/mondello.jpg'}, 
@@ -34,28 +6,38 @@ const saved = [
 
 /* GET 'home' page */
 const homelist = function (req, res) {
-  res.render('tracks-list', { title: 'Home', tracks, saved });
+  res.render('tracks-list', { title: 'Home', saved });
 };
 
 /* GET 'Track info' page */
-const trackInfo = function (req, res) {
-  res.render('tracks-info', {
-    title: 'Track info',
-    track: {
-      name: 'Mondello Park',
-      address: 'Naas, Co.Kildare',
-      facilities: ['Pit garages', 'Cafe', 'Track days']
-    }
-  });
-};
+const trackInfo = async function(req, res, next) {
+  try {
+    const url = `${req.protocol}://${req.get('host')}/api/trackdays/${req.params.id}`;
+    const apiRes = await fetch(url);
 
-/* GET 'Add review' page */
-const addReview = function (req, res) {
-  res.render('tracks-review-form', { title: 'Add review' });
+    if (!apiRes.ok) {
+      const err = new Error('Trackday not found');
+      err.status = apiRes.status === 400 ? 404 : apiRes.status;
+      return next(err);
+    }
+
+    const body = await apiRes.json();
+    const track = body.data;
+
+    res.render('tracks-info', {
+      title: track.trackName,
+      track,
+      date: new Date(track.date).toLocaleDateString('en-IE', {
+        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+      }),
+      price: `€${track.price}`
+    });
+  } catch (err) {
+    next(err);
+  }
 };
 
 module.exports = {
   homelist,
-  trackInfo,
-  addReview
+  trackInfo
 };

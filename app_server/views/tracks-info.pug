@@ -3,65 +3,40 @@ extends layout
 block content
   .row.banner
     .col-12
-      h1= track.name
-  .row
-    .col-12.col-lg-9
-      .row
-        .col-12.col-md-6
-          p.rating
-            i.fas.fa-star
-            i.fas.fa-star
-            i.fas.fa-star
-            i.far.fa-star
-            i.far.fa-star
-          p= track.address
-          .card.border-primary
-            .card-body
-              h2.card-title Opening hours
-              p.card-text Monday - Friday : 9:00am - 5:00pm
-              p.card-text Saturday : 9:00am - 6:00pm
-              p.card-text Sunday : closed
-          .card.border-primary
-            .card-body
-              each facility in track.facilities 
-                span.badge.bg-warning.text-dark= facility
-        .col-12.col-md-6.location-map
-          .card.border-primary
-            .card-body
-              h2.card-title Track map
-              .bg-light.border.rounded.p-5.text-center.text-muted Map placeholder
-      .row
-        .col-12
-          .card.border-primary.review-card
-            .card-body
-              a.btn.btn-primary.float-end(href='/track/review/new') Add review
-              h2.card-title Customer reviews
-              .row.review
-                .col-12.review-header
-                  span.rating
-                    i.fas.fa-star
-                    i.fas.fa-star
-                    i.fas.fa-star
-                    i.fas.fa-star
-                    i.far.fa-star
-                  span.reviewAuthor Test Driver
-                  small.reviewTimestamp 16 February 2026
-                .col-12
-                  p Great layout and well run track day. Would go again.
-              .row.review
-                .col-12.review-header
-                  span.rating
-                    i.fas.fa-star
-                    i.fas.fa-star
-                    i.fas.fa-star
-                    i.far.fa-star
-                    i.far.fa-star
-                  span.reviewAuthor Another Driver
-                  small.reviewTimestamp 14 February 2026
-                .col-12
-                  p Good circuit, but the facilities were a bit basic.
-    .col-12.col-lg-3
-      p.lead
-        | #{track.name} is on ApexFlow because it offers regular track days and good facilities.
-      p
-        | If you've been and you liked it, or if you didn't, please leave a review to help other drivers and riders.
+      h1= track.trackName
+      if track.address
+        p.address= track.address
+
+  .row.g-4
+    .col-12.col-md-6
+      .card.h-100
+        .card-body
+          h5.card-title Session details
+          p.card-text
+            i.fas.fa-calendar.me-2
+            | #{date}
+          if track.organiser
+            p.card-text
+              i.fas.fa-flag-checkered.me-2
+              | #{track.organiser}
+          p.card-text
+            i.fas.fa-euro-sign.me-2
+            | #{price}
+          if track.spaces == 0
+            p.card-text.text-danger.mb-0 Fully booked
+          else
+            p.card-text.text-success.mb-0 #{track.spaces} spaces available
+
+    .col-12.col-md-6
+      .card.h-100
+        .card-body.d-flex.flex-column
+          h5.card-title Location
+          p.card-text.text-muted Open the circuit in Google Maps for directions.
+          if track.coords && track.coords.length === 2
+            a.btn.btn-primary.mt-auto(href='https://www.google.com/maps?q=' + track.coords[1] + ',' + track.coords[0], target='_blank', rel='noopener') View on Google Maps
+
+  .row.mt-4
+    .col-12
+      a.btn.btn-outline-light(href='/')
+        i.fas.fa-arrow-left.me-2
+        | Back to sessions
